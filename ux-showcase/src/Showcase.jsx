@@ -96,8 +96,8 @@ const Intro = ({dur}) => {
         </div>
         <div style={{fontSize: 34, color: '#c9c9db', letterSpacing: 14, marginTop: 20, opacity: interpolate(f, [45, 65], [0, 1], clamp)}}>SHOWCASE · CASINO GAMES</div>
         <div style={{marginTop: 40, display: 'flex', gap: 20, opacity: interpolate(f, [60, 80], [0, 1], clamp)}}>
-          {['Website', 'Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing', 'Golden Tree', 'Pascal Rewards'].map((t, i) => (
-            <div key={i} style={{border: `2px solid ${['#3d6bff', GOLD, PINK, '#2fd47a', '#7dff6a', '#4aa3ff'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
+          {['Website', 'Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing', 'Golden Tree', 'Pascal Rewards', 'Deal or No Deal'].map((t, i) => (
+            <div key={i} style={{border: `2px solid ${['#3d6bff', GOLD, PINK, '#2fd47a', '#7dff6a', '#4aa3ff', '#ffb627'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
           ))}
         </div>
       </AbsoluteFill>
@@ -518,7 +518,7 @@ const RewardsCards = ({dur}) => {
   );
 };
 
-const PhoneFlow = ({dur, screens, steps, num, title, sub, color, finalLabel, finalValue}) => {
+const PhoneFlow = ({dur, screens, steps, num, title, sub, color, finalLabel, finalValue, unit = 'USD', valueSize = 80}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const n = screens.length, start = 20, step = Math.floor((dur - 60) / n);
   const idx = Math.max(0, Math.min(n - 1, Math.floor((f - start) / step)));
@@ -547,7 +547,7 @@ const PhoneFlow = ({dur, screens, steps, num, title, sub, color, finalLabel, fin
       </div>
       <div style={{position: 'absolute', right: 110, top: 480, textAlign: 'right', opacity: interpolate(f, [start + step * (n - 1), start + step * (n - 1) + 10], [0, 1], clamp)}}>
         <div style={{color: '#a9a9c0', fontSize: 28, letterSpacing: 6}}>{finalLabel}</div>
-        <div style={{color: GOLD, fontSize: 80, fontWeight: 900, textShadow: `0 0 30px ${GOLD}99`}}>{val.toLocaleString('en-US', {maximumFractionDigits: 0})} USD</div>
+        <div style={{color: GOLD, fontSize: valueSize, fontWeight: 900, textShadow: `0 0 30px ${GOLD}99`}}>{val.toLocaleString('en-US', {maximumFractionDigits: 0})} {unit}</div>
       </div>
     </Scene>
   );
@@ -556,15 +556,79 @@ const RewardsFlow = ({dur}) => <PhoneFlow dur={dur} screens={['rw0.png', 'rw1.pn
   steps={['Unlock rewards', 'Track progress', 'Read the rules', 'Get free spins', 'Collect the win']}
   num="05 — LOYALTY" title="Pascal Rewards" sub="Player journey" color={RW} finalLabel="YOU HAVE WON" finalValue={10500} />;
 
+
+const DND = '#ffb627';
+const DealHero = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const order = [0, 1, 4, 2, 3]; const W = 290, H = 516;
+  return (
+    <Scene dur={dur} c1={DND} c2="#2f5bff">
+      <Label num="06 — INSTANT GAME" title={'Deal or\nNo Deal'} sub={'Mobile game · wheel, safes\nand big wins'} color={DND} />
+      <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        {[0, 1].map((k) => (
+          <ellipse key={k} cx={1130} cy={830} rx={640 - k * 90} ry={120 - k * 20} fill="none" stroke={DND} strokeWidth={4 - k}
+            strokeDasharray="700 260" strokeDashoffset={-f * (8 + k * 5)} opacity={interpolate(f, [10, 40], [0, 0.9], clamp)} style={{filter: `drop-shadow(0 0 12px ${DND})`}} />
+        ))}
+      </svg>
+      <div style={{position: 'absolute', left: 560, top: 230, perspective: 1600, width: 1200, height: 700}}>
+        {order.map((src, i) => {
+          const k = sp(f, fps, 10 + i * 6, {damping: 13});
+          const off = i - 2;
+          return <div key={i} style={{position: 'absolute', left: 570 + off * 255 - (W + 24) / 2, top: 0 + Math.abs(off) * 30 + Math.sin((f + i * 15) / 22) * 10 + (1 - k) * 600,
+            transform: `rotateY(${-off * 12}deg) rotateZ(${off * 4}deg) scale(${1 - Math.abs(off) * 0.06})`, zIndex: 10 - Math.abs(off), opacity: k}}>
+            <Phone src={`dnd${src}.jpg`} w={W} h={H} glow={DND} />
+          </div>;
+        })}
+      </div>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} style={{position: 'absolute', left: [560, 1700, 640, 1760][i], top: [300, 380, 760, 820][i] + Math.sin(f / 15 + i) * 18, width: 56, height: 56, borderRadius: '50%',
+          background: `radial-gradient(circle at 35% 35%, #fff6c8, ${DND} 45%, #8a5a00)`, boxShadow: `0 0 30px ${DND}`, transform: `rotateY(${f * 6 + i * 40}deg)`}} />
+      ))}
+    </Scene>
+  );
+};
+
+const DealWheel = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const W = 440, k = W / 720, H = Math.round(1280 * k);
+  const s = sp(f, fps, 0);
+  const rot = interpolate(f, [25, 175], [0, 360 * 4 + 0], {...clamp, easing: Easing.bezier(0.15, 0.6, 0.2, 1)});
+  const flash = interpolate(f, [175, 183, 205], [0, 1, 0], clamp);
+  const r = 173 * k, rs = 57 * k;
+  const z = interpolate(f, [0, 90], [1, 1.04], clamp);
+  return (
+    <Scene dur={dur} c1={DND} c2="#2f5bff">
+      <Label num="06 — INSTANT GAME" title="Spin to upgrade" sub={'Wheel upgrades your choice\nbefore the big reveal'} color={DND} />
+      <div style={{position: 'absolute', left: 1080 - (W + 24) / 2, top: 540 - (H + 24) / 2, opacity: s, transform: `scale(${(0.85 + 0.15 * s) * z})`}}>
+        <div style={{position: 'relative'}}>
+          <Phone src="dnd1.jpg" w={W} h={H} glow={DND} />
+          <div style={{position: 'absolute', left: 12, top: 12, width: W, height: H, borderRadius: 36, overflow: 'hidden'}}>
+            <Img src={staticFile('dnd_wheel.png')} style={{position: 'absolute', left: 361 * k - r, top: 547 * k - r, width: 2 * r, height: 2 * r, transform: `rotate(${rot}deg)`}} />
+            <Img src={staticFile('dnd_spin.png')} style={{position: 'absolute', left: 361 * k - rs, top: 547 * k - rs, width: 2 * rs, height: 2 * rs, transform: `scale(${1 + flash * 0.12})`}} />
+            <div style={{position: 'absolute', left: 361 * k - 11, top: 547 * k - r - 6, width: 0, height: 0, borderLeft: '11px solid transparent', borderRight: '11px solid transparent', borderTop: `22px solid ${DND}`, filter: `drop-shadow(0 0 6px ${DND})`}} />
+            <div style={{position: 'absolute', left: 361 * k - r, top: 547 * k - r, width: 2 * r, height: 2 * r, borderRadius: '50%', boxShadow: `0 0 ${70 * flash}px ${26 * flash}px ${DND}`, opacity: flash}} />
+          </div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', right: 140, top: 470, opacity: interpolate(f, [178, 192], [0, 1], clamp), transform: `scale(${interpolate(f, [178, 192], [0.6, 1], clamp)})`}}>
+        <div style={{background: DND, color: '#000', fontWeight: 900, fontSize: 54, padding: '16px 36px', borderRadius: 60, boxShadow: `0 0 50px ${DND}`}}>+50K</div>
+      </div>
+    </Scene>
+  );
+};
+const DealFlow = ({dur}) => <PhoneFlow dur={dur} screens={['dnd0.jpg', 'dnd1.jpg', 'dnd2.jpg', 'dnd3.jpg', 'dnd4.jpg']}
+  steps={['Loading screen', 'Spin the wheel', 'Collect the cases', 'Choose your safe', 'You win!']}
+  num="06 — INSTANT GAME" title="Game flow" sub="From loading to the jackpot" color={DND} finalLabel="YOU WIN" finalValue={1234567890} unit="AMD" valueSize={58} />;
+
 const Wall = ({dur}) => {
   const f = useCurrentFrame();
   const cols = [
     ['jp1.png', 'tt_d1.png', 'jp4.png', 'grey.png'],
-    ['tt_m0.png', 'site_game6.jpg', 'tt_d2.png', 'jp6.png'],
+    ['tt_m0.png', 'dnd4.jpg', 'tt_d2.png', 'jp6.png'],
     ['tree7.png', 'rw4.png', 'jp0.png', 'tree3.png'],
     ['tt_d2.png', 'rw1.png', 'tt_m1.png', 'rw3.png'],
     ['jp6.png', 'site_hero.jpg', 'grey.png', 'site_game2.jpg'],
-    ['grey.png', 'tree6.png', 'tt_d1.png', 'jp5.png'],
+    ['dnd2.jpg', 'tree6.png', 'tt_d1.png', 'dnd0.jpg'],
   ];
   const t = interpolate(f, [0, dur], [0.4, 1]);
   return (
@@ -599,7 +663,7 @@ const Outro = ({dur}) => {
   );
 };
 
-const plan = [[Intro, 120], [ch('00', 'Website', '#3d6bff'), 70], [SiteHero, 150], [SiteScroll, 290], [SiteStats, 130], [SiteGames, 170], [SitePartners, 110], [ch('01', 'Jackpot', GOLD), 70], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [ch('02', 'Tik-Tak Wheel', PINK), 70], [TikTakDesktop, 290], [TikTakMobile, 210], [ch('03', 'Greyhound Racing', '#2fd47a'), 70], [Greyhound, 200], [ch('04', 'Golden Tree', '#7dff6a'), 70], [TreeGrow, 300], [TreeEvolution, 165], [KeyScreens, 290], [TreeFlow, 195], [ch('05', 'Pascal Rewards', '#4aa3ff'), 70], [RewardsCards, 230], [RewardsFlow, 300], [Wall, 165], [Outro, 140]];
+const plan = [[Intro, 120], [ch('00', 'Website', '#3d6bff'), 70], [SiteHero, 150], [SiteScroll, 290], [SiteStats, 130], [SiteGames, 170], [SitePartners, 110], [ch('01', 'Jackpot', GOLD), 70], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [ch('02', 'Tik-Tak Wheel', PINK), 70], [TikTakDesktop, 290], [TikTakMobile, 210], [ch('03', 'Greyhound Racing', '#2fd47a'), 70], [Greyhound, 200], [ch('04', 'Golden Tree', '#7dff6a'), 70], [TreeGrow, 300], [TreeEvolution, 165], [KeyScreens, 290], [TreeFlow, 195], [ch('05', 'Pascal Rewards', '#4aa3ff'), 70], [RewardsCards, 230], [RewardsFlow, 300], [ch('06', 'Deal or No Deal', '#ffb627'), 70], [DealHero, 200], [DealWheel, 240], [DealFlow, 300], [Wall, 165], [Outro, 140]];
 const OV = 15;
 export const TOTAL = plan.reduce((a, [, d]) => a + d, 0) - OV * (plan.length - 1);
 export const Showcase = () => {

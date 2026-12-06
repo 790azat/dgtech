@@ -25,7 +25,7 @@ export const Cover = () => (
       <div style={{color: GOLD, fontSize: 30, fontWeight: 800, letterSpacing: 10, marginTop: 70}}>UI / UX DESIGN</div>
       <div style={{color: '#fff', fontSize: 120, fontWeight: 900, lineHeight: 1, marginTop: 20, textShadow: '0 10px 40px rgba(0,0,0,.8)'}}>Casino<br />Games</div>
       <div style={{height: 10, width: 150, background: GOLD, borderRadius: 5, marginTop: 36}} />
-      <div style={{color: '#c9c9db', fontSize: 34, marginTop: 36, lineHeight: 1.5, textShadow: '0 4px 20px #000'}}>Jackpot · Tik-Tak Wheel · Golden Tree<br />Greyhound Racing · Pascal Rewards</div>
+      <div style={{color: '#c9c9db', fontSize: 34, marginTop: 36, lineHeight: 1.5, textShadow: '0 4px 20px #000'}}>Jackpot · Tik-Tak Wheel · Golden Tree<br />Greyhound Racing · Pascal Rewards<br />Deal or No Deal</div>
     </div>
   </AbsoluteFill>
 );

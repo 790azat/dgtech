@@ -436,6 +436,36 @@ const TreeEvolution = ({dur}) => {
   );
 };
 
+
+const KeyScreens = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const items = [['01', 'Onboarding reward'], ['07', 'Golden Tree card'], ['10', 'Energy limit boost'], ['11', 'Multitap boost'], ['16', 'Daily reward'], ['18', 'Diamond level']];
+  const per = 42;
+  const pos = interpolate(f, [20, 20 + per * (items.length - 1)], [0, items.length - 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const W = 380, H = 674;
+  const cur = Math.round(pos);
+  const s = sp(f, fps, 0);
+  return (
+    <Scene dur={dur} c1={GOLD} c2={TREE}>
+      <Label num="04 — TAP-TO-EARN" title="Key screens" sub="Boosts · rewards · progression" />
+      <AbsoluteFill style={{perspective: 1800, opacity: s}}>
+        {items.map(([n], i) => {
+          const d = i - pos, ad = Math.abs(d);
+          const x = 960 + Math.sign(d) * Math.min(ad, 3) * 300 - (W + 24) / 2 + 120;
+          return <div key={i} style={{position: 'absolute', left: x, top: 230 + ad * 18, zIndex: 100 - Math.round(ad * 10),
+            transform: `rotateY(${-Math.max(-1, Math.min(1, d)) * 38}deg) scale(${1 - Math.min(ad, 2) * 0.16})`, opacity: interpolate(ad, [0, 2.5, 3.2], [1, 0.75, 0], clamp),
+            filter: `brightness(${1 - Math.min(ad, 1) * 0.45})`}}>
+            <Phone src={`flow${n}.png`} w={W} h={H} glow={ad < 0.5 ? GOLD : '#000'} />
+          </div>;
+        })}
+      </AbsoluteFill>
+      <div style={{position: 'absolute', left: 90, bottom: 110, color: '#fff', fontSize: 46, fontWeight: 800}}>
+        <span style={{color: GOLD, marginRight: 18}}>{String(cur + 1).padStart(2, '0')}</span>{items[cur][1]}
+      </div>
+    </Scene>
+  );
+};
+
 const TreeFlow = ({dur}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const rows = [Array.from({length: 12}, (_, i) => i), Array.from({length: 11}, (_, i) => i + 12)];
@@ -444,10 +474,10 @@ const TreeFlow = ({dur}) => {
     <Scene dur={dur} c1={GOLD} c2={TREE}>
       <Label num="04 — TAP-TO-EARN" title="Complete flow" sub="23 screens · onboarding, boosts, tasks, settings" />
       <AbsoluteFill style={{perspective: 1600, top: 140}}>
-        <div style={{transform: `rotateX(22deg) rotateZ(-4deg) scale(${0.9 + 0.1 * s})`, opacity: s, marginTop: 220}}>
+        <div style={{transform: `rotateX(22deg) rotateZ(-4deg) scale(${0.9 + 0.1 * s})`, opacity: s, marginTop: 90}}>
           {rows.map((r, ri) => (
             <div key={ri} style={{display: 'flex', gap: 26, marginBottom: 30, transform: `translateX(${ri ? -1400 + f * 4 : -f * 4}px)`}}>
-              {[...r, ...r].map((n, j) => <Phone key={j} src={`flow${String(n).padStart(2, '0')}.png`} w={180} h={319} glow={GOLD} />)}
+              {[...r, ...r].map((n, j) => <Phone key={j} src={`flow${String(n).padStart(2, '0')}.png`} w={210} h={373} glow={GOLD} />)}
             </div>
           ))}
         </div>
@@ -499,7 +529,7 @@ const Outro = ({dur}) => {
   );
 };
 
-const plan = [[Intro, 120], [ch('00', 'Website', '#3d6bff'), 70], [SiteHero, 150], [SiteScroll, 290], [SiteStats, 130], [SiteGames, 170], [SitePartners, 110], [ch('01', 'Jackpot', GOLD), 70], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [ch('02', 'Tik-Tak Wheel', PINK), 70], [TikTakDesktop, 290], [TikTakMobile, 210], [ch('03', 'Greyhound Racing', '#2fd47a'), 70], [Greyhound, 200], [ch('04', 'Golden Tree', '#7dff6a'), 70], [TreeGrow, 300], [TreeEvolution, 165], [TreeFlow, 195], [Wall, 165], [Outro, 140]];
+const plan = [[Intro, 120], [ch('00', 'Website', '#3d6bff'), 70], [SiteHero, 150], [SiteScroll, 290], [SiteStats, 130], [SiteGames, 170], [SitePartners, 110], [ch('01', 'Jackpot', GOLD), 70], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [ch('02', 'Tik-Tak Wheel', PINK), 70], [TikTakDesktop, 290], [TikTakMobile, 210], [ch('03', 'Greyhound Racing', '#2fd47a'), 70], [Greyhound, 200], [ch('04', 'Golden Tree', '#7dff6a'), 70], [TreeGrow, 300], [TreeEvolution, 165], [KeyScreens, 290], [TreeFlow, 195], [Wall, 165], [Outro, 140]];
 const OV = 15;
 export const TOTAL = plan.reduce((a, [, d]) => a + d, 0) - OV * (plan.length - 1);
 export const Showcase = () => {

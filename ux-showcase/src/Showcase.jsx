@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, random} from 'remotion';
+import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, random, OffthreadVideo} from 'remotion';
 
 const GOLD = '#f2c14e', PINK = '#ff2e93', BG = '#07070d';
 const font = {fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'};
@@ -96,8 +96,8 @@ const Intro = ({dur}) => {
         </div>
         <div style={{fontSize: 34, color: '#c9c9db', letterSpacing: 14, marginTop: 20, opacity: interpolate(f, [45, 65], [0, 1], clamp)}}>SHOWCASE · CASINO GAMES</div>
         <div style={{marginTop: 40, display: 'flex', gap: 20, opacity: interpolate(f, [60, 80], [0, 1], clamp)}}>
-          {['Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing', 'Golden Tree'].map((t, i) => (
-            <div key={i} style={{border: `2px solid ${[GOLD, PINK, '#2fd47a', '#7dff6a'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
+          {['Website', 'Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing', 'Golden Tree'].map((t, i) => (
+            <div key={i} style={{border: `2px solid ${['#3d6bff', GOLD, PINK, '#2fd47a', '#7dff6a'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
           ))}
         </div>
       </AbsoluteFill>
@@ -265,6 +265,110 @@ const Greyhound = ({dur}) => {
 };
 
 
+
+const BLUE = '#3d6bff';
+const SiteHero = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const s = sp(f, fps, 0), t = sp(f, fps, 25);
+  const z = interpolate(f, [0, dur], [1.15, 1], {easing: Easing.out(Easing.cubic)});
+  return (
+    <Scene dur={dur} c1={BLUE} c2={GOLD}>
+      <Label num="00 — WEBSITE" title={'pascal\ngaming.com'} sub={'Online casino games provider\nfor every market'} color={BLUE} />
+      <div style={{position: 'absolute', right: 80, top: 190, opacity: s, transform: `translateX(${(1 - s) * 200}px)`}}>
+        <Browser w={1180} h={620} title="www.pascalgaming.com">
+          <Img src={staticFile('site_hero.jpg')} style={{width: 1180, height: 620, objectFit: 'cover', transform: `scale(${z})`}} />
+          <div style={{position: 'absolute', left: 40, bottom: 40, opacity: t, transform: `translateY(${(1 - t) * 40}px)`}}>
+            <div style={{display: 'inline-block', background: GOLD, color: '#000', fontWeight: 900, fontSize: 22, padding: '8px 20px', transform: 'skewX(-12deg)'}}>NEW RELEASE</div>
+            <div style={{color: '#fff', fontSize: 64, fontWeight: 900, textShadow: '0 4px 20px rgba(0,0,0,.8)'}}>AVINHO RIO</div>
+          </div>
+        </Browser>
+      </div>
+    </Scene>
+  );
+};
+
+const SiteScroll = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const s = sp(f, fps, 0);
+  return (
+    <Scene dur={dur} c1={BLUE} c2={GOLD}>
+      <Label num="00 — WEBSITE" title="Walkthrough" sub={'Full homepage\nwebflow · responsive'} color={BLUE} />
+      <div style={{position: 'absolute', right: 80, top: 250, opacity: s, transform: `scale(${0.9 + 0.1 * s})`, transformOrigin: 'right center'}}>
+        <Browser w={1150} h={647} title="www.pascalgaming.com">
+          <OffthreadVideo src={staticFile('site_scroll.mp4')} muted style={{width: 1150, height: 647}} />
+        </Browser>
+      </div>
+    </Scene>
+  );
+};
+
+const Counter = ({to, label, delay}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const p = interpolate(f, [delay, delay + 45], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const s = sp(f, fps, delay);
+  return (
+    <div style={{textAlign: 'center', width: 560, transform: `scale(${0.6 + 0.4 * s})`, opacity: s}}>
+      <div style={{fontSize: 160, fontWeight: 900, color: '#fff', lineHeight: 1, textShadow: `0 0 40px ${BLUE}88`}}>{Math.round(to * p)}<span style={{color: GOLD}}>+</span></div>
+      <div style={{fontSize: 30, color: '#b9bfd6', letterSpacing: 5, marginTop: 20, textTransform: 'uppercase'}}>{label}</div>
+    </div>
+  );
+};
+const SiteStats = ({dur}) => (
+  <Scene dur={dur} c1={BLUE} c2={GOLD}>
+    <Label num="00 — WEBSITE" title="By the numbers" color={BLUE} />
+    <AbsoluteFill style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingTop: 120}}>
+      <Counter to={130} label="Multilingual games" delay={15} />
+      <Counter to={1000} label="Casino brands" delay={28} />
+      <Counter to={20} label="Languages" delay={41} />
+    </AbsoluteFill>
+  </Scene>
+);
+
+const SiteGames = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  return (
+    <Scene dur={dur} c1={BLUE} c2={GOLD}>
+      <Label num="00 — WEBSITE" title="Featured games" sub="Slots · crash · instant" color={BLUE} align="right" />
+      <div style={{position: 'absolute', top: 300, left: 90, display: 'grid', gridTemplateColumns: 'repeat(4, 300px)', gap: 30}}>
+        {Array.from({length: 8}).map((_, i) => {
+          const k = sp(f, fps, 10 + i * 5, {damping: 12});
+          const hov = Math.sin((f - i * 10) / 18) * 6;
+          return <Img key={i} src={staticFile(`site_game${i}.jpg`)} style={{width: 300, height: 300, borderRadius: 22, objectFit: 'cover',
+            transform: `translateY(${(1 - k) * 500 + hov}px) rotate(${(1 - k) * (i % 2 ? 20 : -20)}deg)`, opacity: k,
+            boxShadow: `0 20px 50px rgba(0,0,0,.6), 0 0 0 3px ${GOLD}40`}} />;
+        })}
+      </div>
+    </Scene>
+  );
+};
+
+const SitePartners = ({dur}) => {
+  const f = useCurrentFrame();
+  return (
+    <Scene dur={dur} c1={BLUE} c2={GOLD}>
+      <Label num="00 — WEBSITE" title="Trusted by operators" sub="Integrated with leading platforms" color={BLUE} />
+      <div style={{position: 'absolute', top: 560, left: 0, display: 'flex', transform: `translateX(${-f * 9}px) rotate(-2deg)`}}>
+        {[0, 1, 2].map((k) => <Img key={k} src={staticFile('site_partners.jpg')} style={{height: 220}} />)}
+      </div>
+    </Scene>
+  );
+};
+
+const Chapter = ({dur, num, title, color}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const s = sp(f, fps, 3, {damping: 12});
+  return (
+    <Scene dur={dur} c1={color} c2={color}>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{color, fontSize: 40, fontWeight: 800, letterSpacing: 16, opacity: s}}>{num}</div>
+        <div style={{color: '#fff', fontSize: 140, fontWeight: 900, textTransform: 'uppercase', transform: `scale(${0.8 + 0.2 * s})`, opacity: s, textShadow: `0 0 50px ${color}88`}}>{title}</div>
+        <div style={{height: 8, width: 200 * s, background: color, borderRadius: 4, marginTop: 10}} />
+      </AbsoluteFill>
+    </Scene>
+  );
+};
+const ch = (num, title, color) => ({dur}) => <Chapter dur={dur} num={num} title={title} color={color} />;
+
 const TREE = '#7dff6a';
 const TreeGrow = ({dur}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
@@ -356,10 +460,10 @@ const Wall = ({dur}) => {
   const f = useCurrentFrame();
   const cols = [
     ['jp1.png', 'tt_d1.png', 'jp4.png', 'grey.png'],
-    ['tt_m0.png', 'jp2.png', 'tt_d2.png', 'jp6.png'],
+    ['tt_m0.png', 'site_game6.jpg', 'tt_d2.png', 'jp6.png'],
     ['tree7.png', 'grey.png', 'jp0.png', 'tree3.png'],
     ['tt_d2.png', 'tree5.png', 'tt_m1.png', 'jp1.png'],
-    ['jp6.png', 'tt_m2.png', 'grey.png', 'jp2.png'],
+    ['jp6.png', 'site_hero.jpg', 'grey.png', 'site_game2.jpg'],
     ['grey.png', 'tree6.png', 'tt_d1.png', 'jp5.png'],
   ];
   const t = interpolate(f, [0, dur], [0.4, 1]);
@@ -395,7 +499,7 @@ const Outro = ({dur}) => {
   );
 };
 
-const plan = [[Intro, 120], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [TikTakDesktop, 290], [TikTakMobile, 210], [Greyhound, 200], [TreeGrow, 300], [TreeEvolution, 165], [TreeFlow, 195], [Wall, 165], [Outro, 140]];
+const plan = [[Intro, 120], [ch('00', 'Website', '#3d6bff'), 70], [SiteHero, 150], [SiteScroll, 290], [SiteStats, 130], [SiteGames, 170], [SitePartners, 110], [ch('01', 'Jackpot', GOLD), 70], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [ch('02', 'Tik-Tak Wheel', PINK), 70], [TikTakDesktop, 290], [TikTakMobile, 210], [ch('03', 'Greyhound Racing', '#2fd47a'), 70], [Greyhound, 200], [ch('04', 'Golden Tree', '#7dff6a'), 70], [TreeGrow, 300], [TreeEvolution, 165], [TreeFlow, 195], [Wall, 165], [Outro, 140]];
 const OV = 15;
 export const TOTAL = plan.reduce((a, [, d]) => a + d, 0) - OV * (plan.length - 1);
 export const Showcase = () => {

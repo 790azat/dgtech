@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'remotion';
+import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, random} from 'remotion';
 
 const GOLD = '#f2c14e', PINK = '#ff2e93', BG = '#07070d';
 const font = {fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif'};
@@ -12,7 +12,10 @@ const Bg = ({c1 = GOLD, c2 = PINK}) => {
     <AbsoluteFill style={{background: BG}}>
       <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + Math.sin(f / 45) * 12}% ${35 + Math.cos(f / 60) * 10}%, ${c1}33, transparent 45%)`}} />
       <AbsoluteFill style={{background: `radial-gradient(circle at ${72 + Math.cos(f / 50) * 10}% ${70 + Math.sin(f / 40) * 10}%, ${c2}2a, transparent 45%)`}} />
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px)', backgroundSize: '80px 80px', transform: `translateY(${(f * 0.6) % 80}px)`}} />
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px)', backgroundSize: '80px 80px', transform: `translateY(${(f * 0.6) % 80}px)`}} />
+      <Caustics color={c1} />
+      <Rays color={c1} />
+      <Particles color={c1} />
     </AbsoluteFill>
   );
 };
@@ -42,9 +45,39 @@ const Phone = ({src, w = 300, h, glow = GOLD, style = {}, scroll = 0, imgH}) => 
     <div style={{width: w, height: h, borderRadius: 36, overflow: 'hidden', position: 'relative', background: '#000'}}>
       <Img src={staticFile(src)} style={{width: w, height: imgH || h, objectFit: 'cover', transform: `translateY(${-scroll}px)`}} />
     </div>
-    <div style={{position: 'absolute', top: 20, left: '50%', marginLeft: -40, width: 80, height: 18, borderRadius: 10, background: '#000'}} />
+    <div style={{position: 'absolute', top: 12 + w * 0.012, left: '50%', marginLeft: -w * 0.09, width: w * 0.18, height: Math.max(7, w * 0.035), borderRadius: 10, background: '#000'}} />
   </div>
 );
+
+
+/* ---------- FX: caustics, light rays, dust ---------- */
+const Caustics = ({color}) => {
+  const f = useCurrentFrame();
+  const layer = (sz, sp, op, dir) => ({position: 'absolute', inset: -200, opacity: op, mixBlendMode: 'screen',
+    backgroundImage: `radial-gradient(ellipse 60px 34px at 50% 50%, ${color}55, transparent 70%), radial-gradient(ellipse 40px 70px at 20% 30%, ${color}40, transparent 70%)`,
+    backgroundSize: `${sz}px ${sz * 0.8}px`, transform: `translate(${Math.sin(f / sp) * 60 * dir}px, ${(f * 0.8 * dir) % sz}px) rotate(${dir * 8}deg)`, filter: 'blur(14px)'});
+  return <AbsoluteFill style={{maskImage: 'radial-gradient(circle at 50% 40%, black, transparent 75%)', WebkitMaskImage: 'radial-gradient(circle at 50% 40%, black, transparent 75%)'}}>
+    <div style={layer(260, 40, 0.35, 1)} /><div style={layer(190, 27, 0.25, -1)} />
+  </AbsoluteFill>;
+};
+const Rays = ({color}) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.18,
+    background: `repeating-conic-gradient(from ${f * 0.25}deg at 50% -10%, ${color}00 0deg, ${color}66 4deg, ${color}00 9deg, ${color}00 18deg)`,
+    maskImage: 'linear-gradient(180deg, black, transparent 80%)', WebkitMaskImage: 'linear-gradient(180deg, black, transparent 80%)'}} />;
+};
+const Particles = ({color, n = 70}) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill>
+    {Array.from({length: n}).map((_, i) => {
+      const x = random('x' + i) * 1920, sp = 0.4 + random('s' + i) * 1.6, sz = 2 + random('z' + i) * 5;
+      const y = ((random('y' + i) * 1200 - f * sp) % 1200 + 1200) % 1200 - 60;
+      const tw = 0.3 + 0.7 * Math.abs(Math.sin(f / (8 + random('t' + i) * 20) + i));
+      return <div key={i} style={{position: 'absolute', left: x + Math.sin(f / 30 + i) * 20, top: y, width: sz, height: sz, borderRadius: '50%',
+        background: i % 3 ? color : '#fff', opacity: tw * 0.8, boxShadow: `0 0 ${sz * 3}px ${color}`}} />;
+    })}
+  </AbsoluteFill>;
+};
 
 /* ---------- Scenes ---------- */
 const Intro = ({dur}) => {
@@ -63,8 +96,8 @@ const Intro = ({dur}) => {
         </div>
         <div style={{fontSize: 34, color: '#c9c9db', letterSpacing: 14, marginTop: 20, opacity: interpolate(f, [45, 65], [0, 1], clamp)}}>SHOWCASE · CASINO GAMES</div>
         <div style={{marginTop: 40, display: 'flex', gap: 20, opacity: interpolate(f, [60, 80], [0, 1], clamp)}}>
-          {['Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing'].map((t, i) => (
-            <div key={i} style={{border: `2px solid ${[GOLD, PINK, '#2fd47a'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
+          {['Jackpot', 'Tik-Tak Wheel', 'Greyhound Racing', 'Golden Tree'].map((t, i) => (
+            <div key={i} style={{border: `2px solid ${[GOLD, PINK, '#2fd47a', '#7dff6a'][i]}`, color: '#fff', padding: '10px 26px', borderRadius: 40, fontSize: 24, fontWeight: 600}}>{t}</div>
           ))}
         </div>
       </AbsoluteFill>
@@ -231,15 +264,103 @@ const Greyhound = ({dur}) => {
   );
 };
 
+
+const TREE = '#7dff6a';
+const TreeGrow = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const start = 25, step = 30;
+  const lvl = Math.max(0, Math.min(7, Math.floor((f - start) / step)));
+  const PW = 400, PH = 711;
+  const ps = sp(f, fps, 0);
+  const glow = 0.3 + lvl / 7 * 0.7;
+  const local = (f - start) % step;
+  const coins = Math.round(interpolate(f, [start, start + step * 8], [1000, 435730], {...clamp, easing: Easing.in(Easing.quad)}));
+  return (
+    <Scene dur={dur} c1={GOLD} c2={TREE}>
+      <Label num="04 — TAP-TO-EARN" title={'Golden\nTree'} sub={'Tap, grow, earn\n8 evolution stages'} />
+      <div style={{position: 'absolute', left: 960 - 500, top: 540 - 500, width: 1000, height: 1000, borderRadius: '50%',
+        background: `radial-gradient(circle, ${GOLD}${Math.round(glow * 120).toString(16).padStart(2, '0')}, transparent 60%)`, transform: `scale(${1 + Math.sin(f / 10) * 0.03})`}} />
+      <div style={{position: 'absolute', left: 960 - (PW + 24) / 2, top: 540 - (PH + 24) / 2, transform: `scale(${0.8 + 0.2 * ps})`, opacity: ps}}>
+        <div style={{position: 'relative', width: PW + 24, height: PH + 24}}>
+          {Array.from({length: 8}).map((_, i) => {
+            const t = f - start - i * step;
+            const o = i === 0 ? (f < start + step ? 1 : interpolate(t, [step, step + 8], [1, 0], clamp)) : interpolate(t, [0, 8, step, step + 8], [0, 1, 1, i === 7 ? 1 : 0], clamp);
+            return <div key={i} style={{position: 'absolute', inset: 0, opacity: o}}><Phone src={`tree${i}.png`} w={PW} h={PH} glow={GOLD} /></div>;
+          })}
+          {f > start && Array.from({length: 3}).map((_, k) => {
+            const lt = local - k * 6; if (lt < 0) return null;
+            const r = lt * 9; const o = interpolate(lt, [0, 22], [0.9, 0], clamp);
+            return <div key={k} style={{position: 'absolute', left: (PW + 24) / 2 - r, top: (PH + 24) * 0.48 - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: `3px solid ${GOLD}`, opacity: o}} />;
+          })}
+          {f > start && Array.from({length: 4}).map((_, k) => {
+            const lt = local; const dx = (random('dx' + k + lvl) - 0.5) * 220;
+            return <div key={'c' + k} style={{position: 'absolute', left: (PW + 24) / 2 + dx - 30, top: (PH + 24) * 0.45 - lt * 6 - k * 20, color: GOLD, fontWeight: 900, fontSize: 40,
+              opacity: interpolate(lt, [0, 4, 24, 30], [0, 1, 1, 0], clamp), textShadow: `0 0 16px ${GOLD}`}}>+2</div>;
+          })}
+          <div style={{position: 'absolute', left: (PW + 24) / 2 + 60, top: (PH + 24) * 0.62, fontSize: 70, opacity: f > start ? interpolate(local, [0, 4, 14], [0, 1, 0], clamp) : 0, transform: `scale(${1 - local / 30})`}}>👆</div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', right: 110, top: 380, textAlign: 'right', opacity: ps}}>
+        <div style={{color: '#a9a9c0', fontSize: 26, letterSpacing: 6}}>LEVEL</div>
+        <div style={{color: '#fff', fontSize: 120, fontWeight: 900, lineHeight: 1}}>{lvl + 1}<span style={{color: '#666', fontSize: 60}}>/8</span></div>
+        <div style={{width: 340, height: 14, borderRadius: 7, background: '#222', marginTop: 20, marginLeft: 'auto', overflow: 'hidden'}}>
+          <div style={{height: '100%', width: `${((lvl + Math.min(1, Math.max(0, local / step))) / 8) * 100}%`, background: `linear-gradient(90deg, ${TREE}, ${GOLD})`, boxShadow: `0 0 20px ${GOLD}`}} />
+        </div>
+        <div style={{color: GOLD, fontSize: 54, fontWeight: 900, marginTop: 36, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 24px ${GOLD}88`}}>🪙 {coins.toLocaleString('en-US')}</div>
+      </div>
+    </Scene>
+  );
+};
+
+const TreeEvolution = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const W = 176, H = 313;
+  const sweep = interpolate(f, [40, 120], [-400, 2300], clamp);
+  return (
+    <Scene dur={dur} c1={GOLD} c2={TREE}>
+      <Label num="04 — TAP-TO-EARN" title="Evolution" sub="Seed → Diamond tree" align="right" />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 380, display: 'flex', justifyContent: 'center', gap: 22}}>
+        {Array.from({length: 8}).map((_, i) => {
+          const k = sp(f, fps, 8 + i * 5, {damping: 12});
+          return <div key={i} style={{transform: `translateY(${(1 - k) * 200 - i * 14 + Math.sin((f + i * 8) / 18) * 6}px) scale(${0.9 + 0.1 * k})`, opacity: k}}>
+            <Phone src={`tree${i}.png`} w={W} h={H} glow={i > 4 ? GOLD : TREE} />
+          </div>;
+        })}
+      </div>
+      <div style={{position: 'absolute', top: 0, bottom: 0, left: sweep, width: 220, background: 'linear-gradient(90deg, transparent, rgba(255,230,150,.35), transparent)', transform: 'skewX(-18deg)', mixBlendMode: 'screen'}} />
+    </Scene>
+  );
+};
+
+const TreeFlow = ({dur}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const rows = [Array.from({length: 12}, (_, i) => i), Array.from({length: 11}, (_, i) => i + 12)];
+  const s = sp(f, fps, 0);
+  return (
+    <Scene dur={dur} c1={GOLD} c2={TREE}>
+      <Label num="04 — TAP-TO-EARN" title="Complete flow" sub="23 screens · onboarding, boosts, tasks, settings" />
+      <AbsoluteFill style={{perspective: 1600, top: 140}}>
+        <div style={{transform: `rotateX(22deg) rotateZ(-4deg) scale(${0.9 + 0.1 * s})`, opacity: s, marginTop: 220}}>
+          {rows.map((r, ri) => (
+            <div key={ri} style={{display: 'flex', gap: 26, marginBottom: 30, transform: `translateX(${ri ? -1400 + f * 4 : -f * 4}px)`}}>
+              {[...r, ...r].map((n, j) => <Phone key={j} src={`flow${String(n).padStart(2, '0')}.png`} w={180} h={319} glow={GOLD} />)}
+            </div>
+          ))}
+        </div>
+      </AbsoluteFill>
+    </Scene>
+  );
+};
+
 const Wall = ({dur}) => {
   const f = useCurrentFrame();
   const cols = [
     ['jp1.png', 'tt_d1.png', 'jp4.png', 'grey.png'],
     ['tt_m0.png', 'jp2.png', 'tt_d2.png', 'jp6.png'],
-    ['jp5.png', 'grey.png', 'jp0.png', 'tt_d1.png'],
-    ['tt_d2.png', 'jp3.png', 'tt_m1.png', 'jp1.png'],
+    ['tree7.png', 'grey.png', 'jp0.png', 'tree3.png'],
+    ['tt_d2.png', 'tree5.png', 'tt_m1.png', 'jp1.png'],
     ['jp6.png', 'tt_m2.png', 'grey.png', 'jp2.png'],
-    ['grey.png', 'jp4.png', 'tt_d1.png', 'jp5.png'],
+    ['grey.png', 'tree6.png', 'tt_d1.png', 'jp5.png'],
   ];
   const t = interpolate(f, [0, dur], [0.4, 1]);
   return (
@@ -274,7 +395,7 @@ const Outro = ({dur}) => {
   );
 };
 
-const plan = [[Intro, 120], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [TikTakDesktop, 290], [TikTakMobile, 210], [Greyhound, 200], [Wall, 165], [Outro, 140]];
+const plan = [[Intro, 120], [JackpotFan, 180], [JackpotFlow, 285], [JackpotDetails, 150], [TikTakDesktop, 290], [TikTakMobile, 210], [Greyhound, 200], [TreeGrow, 300], [TreeEvolution, 165], [TreeFlow, 195], [Wall, 165], [Outro, 140]];
 const OV = 15;
 export const TOTAL = plan.reduce((a, [, d]) => a + d, 0) - OV * (plan.length - 1);
 export const Showcase = () => {

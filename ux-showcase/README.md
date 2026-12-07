@@ -13,3 +13,11 @@ npx remotion render src/index.jsx Showcase out/showcase.mp4 --codec=h264 --crf=1
 
 Тайминг сцен — массив `plan` в `src/Showcase.jsx`. Чтобы заменить картинки на оригиналы
 в высоком разрешении, положите файлы с теми же именами в `public/`.
+
+## Tik-Tak roulette (только колесо)
+
+```bash
+npx remotion render src/index.jsx RouletteH out/roulette_16x9.mp4
+npx remotion render src/index.jsx RouletteV out/roulette_9x16.mp4
+npx remotion render src/index.jsx RouletteSq out/roulette_1x1.mp4
+```

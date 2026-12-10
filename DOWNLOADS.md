@@ -12,13 +12,21 @@
 ## 🎡 Рулетка Tik-Tak (только колесо, без надписей)
 
 [![Скачать Рулетка 16:9](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%A0%D1%83%D0%BB%D0%B5%D1%82%D0%BA%D0%B0_16%3A9-ff2e93?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/tiktak-roulette/tiktak_roulette_16x9.mp4)  
-`tiktak_roulette_16x9.mp4` · 16:9 · 1920×1080 · 16 МБ
+`tiktak_roulette_16x9.mp4` · 16:9 · 1920×1080 · 19 МБ
 
 [![Скачать Рулетка 9:16](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%A0%D1%83%D0%BB%D0%B5%D1%82%D0%BA%D0%B0_9%3A16-ff2e93?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/tiktak-roulette/tiktak_roulette_9x16.mp4)  
-`tiktak_roulette_9x16.mp4` · 9:16 · 1080×1920 (Reels / TikTok) · 16 МБ
+`tiktak_roulette_9x16.mp4` · 9:16 · 1080×1920 (Reels / TikTok) · 19 МБ
 
 [![Скачать Рулетка 1:1](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%A0%D1%83%D0%BB%D0%B5%D1%82%D0%BA%D0%B0_1%3A1-ff2e93?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/tiktak-roulette/tiktak_roulette_1x1.mp4)  
-`tiktak_roulette_1x1.mp4` · 1:1 · 1080×1080 · 13 МБ
+`tiktak_roulette_1x1.mp4` · 1:1 · 1080×1080 · 16 МБ
+
+## 🎰 Экран Tik-Tak целиком (анимация, без надписи Pascal)
+
+[![Скачать Экран Tik-Tak 16:9](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%AD%D0%BA%D1%80%D0%B0%D0%BD_Tik--Tak_16%3A9-b02cff?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/tiktak-roulette/tiktak_fullscreen_16x9.mp4)  
+`tiktak_fullscreen_16x9.mp4` · 1920×1080 · 26 МБ
+
+[![Скачать Экран Tik-Tak 1:1](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%AD%D0%BA%D1%80%D0%B0%D0%BD_Tik--Tak_1%3A1-b02cff?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/tiktak-roulette/tiktak_fullscreen_1x1.mp4)  
+`tiktak_fullscreen_1x1.mp4` · 1080×1080 · 20 МБ
 
 ## 🖼 Behance
 

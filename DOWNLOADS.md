@@ -7,7 +7,7 @@
 ![preview](behance/00_cover_1616x1264.png)
 
 [![Скачать Полное видео 2:42](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%9F%D0%BE%D0%BB%D0%BD%D0%BE%D0%B5_%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE_2%3A42-f2c14e?style=for-the-badge&logo=download)](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/pascal_full_showcase.mp4)  
-`pascal_full_showcase.mp4` · 97 МБ · Website, Jackpot, Tik-Tak Wheel, Greyhound Racing, Golden Tree, Pascal Rewards, Deal or No Deal
+`pascal_full_showcase.mp4` · 68 МБ · Website, Jackpot, Tik-Tak Wheel, Greyhound Racing, Golden Tree, Pascal Rewards, Deal or No Deal
 
 ## 🎡 Рулетка Tik-Tak (только колесо, без надписей)
 
@@ -47,7 +47,7 @@
 - [06_jackpot-screens.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/06_jackpot-screens.png) · 2.2 МБ
 - [07_jackpot-flow.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/07_jackpot-flow.png) · 1.9 МБ
 - [08_jackpot-popups.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/08_jackpot-popups.png) · 1.9 МБ
-- [09_tiktak-desktop.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/09_tiktak-desktop.png) · 1.9 МБ
+- [09_tiktak-desktop.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/09_tiktak-desktop.png) · 2.3 МБ
 - [10_tiktak-mobile.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/10_tiktak-mobile.png) · 2.1 МБ
 - [11_greyhound-racing.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/11_greyhound-racing.png) · 1.3 МБ
 - [12_golden-tree.png](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/12_golden-tree.png) · 2.0 МБ
@@ -64,7 +64,8 @@
 - [23_tiktak-wheel-spin.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/23_tiktak-wheel-spin.gif) · 15.2 МБ
 - [24_pascal-rewards-levels.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/24_pascal-rewards-levels.gif) · 11.9 МБ
 - [25_deal-wheel-spin.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/25_deal-wheel-spin.gif) · 13.5 МБ
-- [26_tiktak-roulette.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/26_tiktak-roulette.gif) · 30.5 МБ
+- [26_tiktak-roulette.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/26_tiktak-roulette.gif) · 40.2 МБ
+- [27_tiktak-fullscreen.gif](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/27_tiktak-fullscreen.gif) · 30.3 МБ
 - [README.txt](https://github.com/790azat/dgtech/raw/claude/beautiful-meitner-rpykkz/behance/README.txt) · 0.0 МБ
 
 </details>

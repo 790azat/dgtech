@@ -5,15 +5,15 @@ const PINK = '#ff2e93', GOLD = '#f5c35b', VIOLET = '#6b3cff';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
 // rotation timeline (degrees) — idle drift, wind-up, fast spin, ease-out stop
-const SPIN_START = 45, SPIN_END = 255;
+export const SPIN_START = 45, SPIN_END = 255;
 const TOTAL_ROT = 360 * 7;
-const rotation = (f) => {
+export const rotation = (f) => {
   const idle = f * 0.25;
   if (f < SPIN_START) return idle - interpolate(f, [SPIN_START - 15, SPIN_START], [0, 12], {...clamp, easing: Easing.inOut(Easing.sin)});
   const p = interpolate(f, [SPIN_START, SPIN_END], [0, 1], clamp);
   const e = 1 - Math.pow(1 - p, 3.2);
   const base = SPIN_START * 0.25 - 12;
-  return base + e * (TOTAL_ROT + 12 - base % 360 + (360 - (base + TOTAL_ROT) % 360) % 360) + (f > SPIN_END ? Math.sin((f - SPIN_END) / 4) * 1.5 * Math.exp(-(f - SPIN_END) / 12) : 0);
+  return base + e * (TOTAL_ROT - base) + (f > SPIN_END ? Math.sin((f - SPIN_END) / 4) * 1.5 * Math.exp(-(f - SPIN_END) / 12) : 0);
 };
 
 const Bg = ({hit}) => {
@@ -75,7 +75,7 @@ export const Roulette = () => {
   const bulbs = 28;
   const chase = Math.floor(f / (vel > 6 ? 1 : 3));
   // pointer ticks on each segment pass
-  const segAng = 360 / 14;
+  const segAng = 360 / 12;
   const phase = ((rot % segAng) + segAng) % segAng;
   const tick = vel > 0.5 ? Math.max(0, 1 - phase / (segAng * 0.35)) * Math.min(1, vel / 8) : 0;
   return (
@@ -87,14 +87,19 @@ export const Roulette = () => {
           <div style={{position: 'absolute', inset: -S * 0.06, borderRadius: '50%', boxShadow: `0 0 ${80 + hit * 120}px ${30 + hit * 50}px ${PINK}66, 0 0 ${40 + hit * 80}px ${10 + hit * 30}px ${GOLD}55`}} />
           {/* motion-blur ghosts */}
           {[3, 2, 1].map((k) => (
-            <Img key={k} src={staticFile('wheel.png')} style={{position: 'absolute', inset: 0, width: S, height: S,
+            <Img key={k} src={staticFile('wheel2.png')} style={{position: 'absolute', inset: 0, width: S, height: S,
               transform: `rotate(${rot - vel * k * 0.35}deg)`, opacity: Math.min(0.35, vel / 40) * (1 - k * 0.2)}} />
           ))}
-          <Img src={staticFile('wheel.png')} style={{position: 'absolute', inset: 0, width: S, height: S, transform: `rotate(${rot}deg)`,
+          <Img src={staticFile('wheel2.png')} style={{position: 'absolute', inset: 0, width: S, height: S, transform: `rotate(${rot}deg)`,
             filter: `blur(${Math.min(2.2, vel / 12)}px) saturate(1.15) contrast(1.08)`}} />
           {/* radial speed streaks */}
           <div style={{position: 'absolute', inset: 0, borderRadius: '50%', mixBlendMode: 'screen', opacity: Math.min(0.5, vel / 30),
             background: `repeating-conic-gradient(from ${rot * 1.7}deg, rgba(255,255,255,.0) 0deg, rgba(255,230,180,.35) 1deg, rgba(255,255,255,0) 6deg)`}} />
+          {/* winning segment highlight */}
+          {f > SPIN_END && <div style={{position: 'absolute', inset: 0, borderRadius: '50%', mixBlendMode: 'screen',
+            opacity: interpolate(f - SPIN_END, [0, 8], [0, 1], clamp) * (0.55 + 0.45 * Math.sin((f - SPIN_END) / 4)),
+            background: `conic-gradient(from -15deg, ${PINK}cc 0deg, ${GOLD}88 15deg, ${PINK}cc 30deg, transparent 30.5deg)`,
+            WebkitMask: 'radial-gradient(circle, transparent 18%, black 19%)', mask: 'radial-gradient(circle, transparent 18%, black 19%)'}} />}
           {/* glossy highlight */}
           <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 25%, rgba(255,255,255,.22), transparent 45%)'}} />
           {/* gold rim with chasing bulbs */}

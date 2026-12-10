@@ -195,28 +195,27 @@ const Browser = ({children, w, h, title = 'tik-tak'}) => (
 
 const TikTakDesktop = ({dur}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  const W = 1120, H = Math.round(W * 1515 / 1866), k = W / 1866;
+  const W = 1000, H = Math.round(W * 1154 / 1233), k = W / 1233;
+  const CX = 621, CY = 396, R0 = 203;
   const s = sp(f, fps, 0);
-  // spin wheel: accelerate then ease out
-  const rot = interpolate(f, [20, 170], [0, 360 * 5 + 22.5], {...clamp, easing: Easing.bezier(0.15, 0.6, 0.2, 1)});
-  const z = interpolate(f, [0, 120, 200, dur], [1, 1.35, 1.35, 1.05], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const sw = interpolate(f, [200, 220], [0, 1], clamp);
-  const r = 314 * k;
+  const rot = interpolate(f, [20, 170], [0, 360 * 5], {...clamp, easing: Easing.bezier(0.15, 0.6, 0.2, 1)});
+  const z = interpolate(f, [0, 120, 200, dur], [1, 1.3, 1.3, 1.05], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const r = R0 * k;
   const flash = interpolate(f, [170, 178, 195], [0, 1, 0], clamp);
   return (
     <Scene dur={dur} c1={PINK} c2="#5b3cff">
       <Label num="02 — PROMO TOOL" title="Tik-Tak Wheel" sub={'Desktop · daily spins,\nachievements, tournaments'} />
-      <div style={{position: 'absolute', right: 80, top: 250, transform: `scale(${0.85 + 0.15 * s})`, opacity: s, transformOrigin: 'right top'}}>
-        <Browser w={W} h={Math.min(H, 760)} title="tik-tak · promo wheel">
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: `${932 * k}px ${532 * k}px`}}>
-            <Img src={staticFile('tt_d1.png')} style={{width: W, height: H}} />
-            <Img src={staticFile('wheel.png')} style={{position: 'absolute', left: 932 * k - r, top: 532 * k - r, width: 2 * r, height: 2 * r, transform: `rotate(${rot}deg)`}} />
-            <div style={{position: 'absolute', left: 932 * k - r, top: 532 * k - r, width: 2 * r, height: 2 * r, borderRadius: '50%', boxShadow: `0 0 ${80 * flash}px ${30 * flash}px ${GOLD}`, opacity: flash}} />
-            <Img src={staticFile('tt_d2.png')} style={{position: 'absolute', inset: 0, width: W, height: H, opacity: sw}} />
+      <div style={{position: 'absolute', right: 90, top: 150, transform: `scale(${0.85 + 0.15 * s})`, opacity: s, transformOrigin: 'right top'}}>
+        <Browser w={W} h={Math.min(H, 820)} title="tik-tak · promo wheel">
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: `${CX * k}px ${CY * k}px`}}>
+            <Img src={staticFile('tt2_base.jpg')} style={{width: W, height: H}} />
+            <div style={{position: 'absolute', left: CX * k - r * 1.075, top: CY * k - r * 1.075, width: r * 2.15, height: r * 2.15, borderRadius: '50%', background: 'radial-gradient(circle, #2a150a 88%, #1a0c06 100%)'}} />
+            <Img src={staticFile('wheel2.png')} style={{position: 'absolute', left: CX * k - r, top: CY * k - r, width: 2 * r, height: 2 * r, transform: `rotate(${rot}deg)`}} />
+            <div style={{position: 'absolute', left: CX * k - r, top: CY * k - r, width: 2 * r, height: 2 * r, borderRadius: '50%', boxShadow: `0 0 ${80 * flash}px ${30 * flash}px ${GOLD}`, opacity: flash}} />
           </div>
         </Browser>
       </div>
-      <div style={{position: 'absolute', left: 90, top: 520, opacity: flash > 0 || f > 178 ? interpolate(f, [172, 185], [0, 1], clamp) : 0}}>
+      <div style={{position: 'absolute', left: 90, top: 560, opacity: interpolate(f, [172, 185], [0, 1], clamp)}}>
         <div style={{background: PINK, color: '#fff', fontWeight: 900, fontSize: 38, padding: '14px 30px', borderRadius: 50, boxShadow: `0 0 40px ${PINK}`}}>+1 000 000 AMD</div>
       </div>
     </Scene>
@@ -623,12 +622,12 @@ const DealFlow = ({dur}) => <PhoneFlow dur={dur} screens={['dnd0.jpg', 'dnd1.jpg
 const Wall = ({dur}) => {
   const f = useCurrentFrame();
   const cols = [
-    ['jp1.png', 'tt_d1.png', 'jp4.png', 'grey.png'],
-    ['tt_m0.png', 'dnd4.jpg', 'tt_d2.png', 'jp6.png'],
+    ['jp1.png', 'tt2_base.jpg', 'jp4.png', 'grey.png'],
+    ['tt_m0.png', 'dnd4.jpg', 'tt2_base.jpg', 'jp6.png'],
     ['tree7.png', 'rw4.png', 'jp0.png', 'tree3.png'],
-    ['tt_d2.png', 'rw1.png', 'tt_m1.png', 'rw3.png'],
+    ['tt2_base.jpg', 'rw1.png', 'tt_m1.png', 'rw3.png'],
     ['jp6.png', 'site_hero.jpg', 'grey.png', 'site_game2.jpg'],
-    ['dnd2.jpg', 'tree6.png', 'tt_d1.png', 'dnd0.jpg'],
+    ['dnd2.jpg', 'tree6.png', 'tt2_base.jpg', 'dnd0.jpg'],
   ];
   const t = interpolate(f, [0, dur], [0.4, 1]);
   return (
